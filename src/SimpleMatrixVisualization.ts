@@ -9,6 +9,7 @@ export class SimpleMatrixVisualization {
   private gui!: GUI;
   private currentMesh?: THREE.Mesh;
   private controls: any;
+  private axesHelper?: THREE.AxesHelper;
 
   // 简化的矩阵参数
   private params = {
@@ -75,10 +76,6 @@ export class SimpleMatrixVisualization {
     const fillLight = new THREE.DirectionalLight(0x4fc3f7, 0.3);
     fillLight.position.set(-10, -10, -5);
     this.scene.add(fillLight);
-
-    // 添加坐标轴
-    const axesHelper = new THREE.AxesHelper(5);
-    this.scene.add(axesHelper);
   }
 
   private setupGUI() {
@@ -103,7 +100,7 @@ export class SimpleMatrixVisualization {
     const displayFolder = this.gui.addFolder('显示控制');
     displayFolder.add(this.params, 'scale', 1, 10, 0.5).name('缩放').onChange(() => this.updateVisualization());
     displayFolder.add(this.params, 'wireframe').name('线框模式').onChange(() => this.updateVisualization());
-    displayFolder.add(this.params, 'showAxes').name('显示坐标轴');
+    displayFolder.add(this.params, 'showAxes').name('显示坐标轴').onChange(() => this.updateVisualization());
     displayFolder.open();
 
     // 预设
@@ -161,6 +158,19 @@ export class SimpleMatrixVisualization {
 
     this.currentMesh = new THREE.Mesh(geometry, material);
     this.scene.add(this.currentMesh);
+
+    // 坐标轴显示控制
+    if (this.params.showAxes) {
+      if (!this.axesHelper) {
+        this.axesHelper = new THREE.AxesHelper(5);
+        this.scene.add(this.axesHelper);
+      }
+    } else {
+      if (this.axesHelper) {
+        this.scene.remove(this.axesHelper);
+        this.axesHelper = undefined;
+      }
+    }
 
     // 更新信息显示
     this.updateInfo();
