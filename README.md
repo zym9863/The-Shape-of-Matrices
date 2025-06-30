@@ -1,3 +1,5 @@
+[English Version](README_EN.md) | [中文版](README.md)
+
 # 矩阵之形 (The Shape of Matrices)
 
 一个交互式的三维二次曲面可视化工具，帮助理解矩阵的几何形状和数学性质。
